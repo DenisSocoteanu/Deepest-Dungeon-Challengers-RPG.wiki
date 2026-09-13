@@ -9,9 +9,13 @@ Scendi in fondo al Dungeon e arriva dove nessuno è mai arrivato prima d'ora!
 
 ## Punti di Forza
 ### Del gioco
+
 **Esperienza completa e pulita**
+
 **Sistema di salvataggi multipli**
+
 **Generazione procedurale del dungeon**
+
 **Level scaling**
 
 ### Del progetto
@@ -21,4 +25,5 @@ Scendi in fondo al Dungeon e arriva dove nessuno è mai arrivato prima d'ora!
 - nuovi obiettivi secondari o alternativi a ogni livello
 - nuovi nemici con nuovi attack pattern, e comportamenti diversi, dalla difficoltà scalabile
 - nuove classi per il giocatore da poter interpretare (es. tank, archer, healer, skirmisher)
+
 **Applicazione di principi SOLID e Clean Code.**
