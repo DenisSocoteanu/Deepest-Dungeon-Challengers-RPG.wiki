@@ -30,7 +30,7 @@ Il nemico calcola la "distanza assoluta" dal bersaglio, che gli viene fornito qu
 <img width="783" height="351" alt="image_2026-09-13_174935651" src="https://github.com/user-attachments/assets/3179241e-423f-4276-97c7-11b1cbb65c2f" />
 
 Questo valore è pari a quanti movimenti da 1 casella ha da compiere per raggiungere la posizione del bersaglio, quindi la sua area di movimento è simile a quella di- ad esempio- i personaggi di un gioco della saga di Fire Emblem.
-<img width="750" height="683" alt="image" src="https://github.com/user-attachments/assets/e9751492-4ebd-4aeb-b299-8821a3bff59c" />
+<<img width="750" height="682" alt="image" src="https://github.com/user-attachments/assets/7a41bf5b-0ca8-49b7-9ab1-6ce4046b7442" />>
 
 In base al risultato sceglie poi quale azione eseguire: se il bersaglio è in gittata (distanza = 1) allora aggiungerà ad una lista di possibili azioni da eseguire, un attacco, altrimenti aggiungerà un'azione di movimento che riduca la distanza dal bersaglio.
 Infine, se ha più di un'azione disponibile tra cui scegliere, le prenderà una a caso (questo metodo garantisce che non si incastri su un altro nemico se la sua casella di movimento preferita è già occupata).
