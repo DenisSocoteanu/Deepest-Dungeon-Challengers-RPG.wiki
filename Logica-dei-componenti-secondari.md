@@ -25,7 +25,7 @@ Sono state prese molte misure per permettere un lavoro fluido ed una comunicazio
 
 ## Action
 E' l'oggetto con cui le entità- per ora `Avatar` ed `Enemy`- comunicano con tra di loro e con le altre componenti del progetto, similmente a come comunicavano i primi telefoni a filo, anche se l'ispirazione principale sono stati i pacchetti di dati, in quanto è composto da un 'header' che contiene l'ID del mittente **masterID** ed il destinatario **actor**, ed il carico dei dati: la cella di destinazione, il tipo di azione, e tutti gli altri dati possibilmente rilevanti.
-#### Funzione
+### Funzione
 Una volta decisa l'azione da intraprendere, un'entità genera una `Action` che ritorna al livello superiore, coincidentalmente, `Livello`. Viene letta la `TypeOfAction` del "pacchetto dati" e l'interprete- il metodo **ExecuteTurn** della classe `Livello`- cambia a seconda.
 
 ## XYVector
