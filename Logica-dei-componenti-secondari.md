@@ -20,6 +20,9 @@ Inversamente, *loadSave()* recupera manualmente ogni valore inserito nel file, l
 ### Sccelta dei dati
 La libreria utilizzata offre l'interessante libertà di contenere più dati all'interno di `JSONArray`, che permetterebbero di salvare quindi, per esempio, l'ultimo livello generato per il giocare al suo più recente stato, impedendo tattiche di "savescamming", o addirittura un'intera cronologia dei livelli affrontati (com'era stato inizialmente ideato nella fase di brainstorming del progetto!) ma alla fine ho optato per abbandonare queste idea, al fine di evitare il bloating del sistema di salvataggio: ritengo che aggiunga complessità marginalmente inutile al sistema.
 
+## I menù
+Al contrario della scena principale del gioco, `Livello`, che vede le sue caratteristiche grafiche descritte in `ScenaLivello`, le due pagine più semplici da implementare che non richiedono meccanismi complessi, rispettivamente `MainMenu` e `HeroGallery` sono entrambe completamente autocontenute nella loro rispettiva classe, entrambe composte da un'unica scena che gestisce sia l'aspetto grafico- composto da una quantità minima di parti mobili e pulsanti- che la logica dietro.
+
 # Streamline dei metodi di comunicazione
 Sono state prese molte misure per permettere un lavoro fluido ed una comunicazione liscia tra i vari livelli del progetto, molti problemi sono stati risolti grazie all'introduzione delle seguenti classi "ausiliarie", che permettono di raggruppare molti dati in pacchetti facili da trasferire e poi interpretare.
 
