@@ -1,12 +1,24 @@
 ## MobSpawner
+Una volta che la difficoltà del livello viene decisa casualmente da `Livello`, viene creato un `MobSpawner` con l'unico scopo di resitutire una lista di `Enemy` di cui ogni elemento a sua volta generato casualmente.
+
+La classe ha un valore che rappresenta "la somma della difficoltà dei nemici", proporzionale alla difficoltà del livello. Ogni nemico generato costa un numero arbitrario di punti allo spawner, quindi tendenzialmente un livello facile avrà pochissimi nemici forti, o una quantità decente di nemici deboli, mentre un'arena difficile avrà una quantità generosa di nemici di ogni tipo, con tanti deboli o alcuni difficili.
+
+### Bilanciamento e Scaling
+In quanto il costo di un nemico si basa sulla sua difficoltà ed è un numero scelto di libero arbitrio, la difficoltà si può aggiustare cambiando il costo dei nemici: meno costano e, mediamente, più ne verranno selezionati o viceversa. _Il segreto è l'inflazione dei prezzi!_
+Infine, per fare in modo che i nemici pongano difficoltà anche ai piani più bassi del dungeon, il livello del giocatore viene usato in vari calcoli che definiscono le statistiche del nemico, come gli **hp** o l'**exp** che forniscono alla morte.
 
 ## SaveLoadParser
+E' una classe che gestisce esclusivamente la scrittura e la lettura dei file di salvataggio `.json`. Mentre la funziona di lettura può essere accessa esclusivamente dalla "Galleria degli eroi" (lista dei salvataggi), la scrittura è eseguita dall'interno del `Livello`.
 
 ### Estensione
+Ho scelto `.json` come estensione dei file di salvataggio semplicemente a causa della libreria facile e intuitiva che ho incrociato in rete durante la mia ricerca.
 
 ### Funzione
+Al metodo *writeSave()* viene passato l'intero `Avatar` da cui il parser prende i dati e li scrive in un `JSONObject`, valore per valore accanto alla chiave omonima alla variabile in `Avatar`.
+Inversamente, *loadSave()* recupera manualmente ogni valore inserito nel file, li deposita in delle variabili temporanee e passa quelle come valori ad un costruttore di `Avatar`, che è il risultato che ritorna quando viene chiamato. 
 
 ### Sccelta dei dati
+La libreria utilizzata offre l'interessante libertà di contenere più dati all'interno di `JSONArray`, che permetterebbero di salvare quindi, per esempio, l'ultimo livello generato per il giocare al suo più recente stato, impedendo tattiche di "savescamming", o addirittura un'intera cronologia dei livelli affrontati (com'era stato inizialmente ideato nella fase di brainstorming del progetto!) ma alla fine ho optato per abbandonare queste idea, al fine di evitare il bloating del sistema di salvataggio: ritengo che aggiunga complessità marginalmente inutile al sistema.
 
 ## Streamline dei metodi di comunicazione
 Sono state prese molte misure per permettere un lavoro fluido ed una comunicazione liscia tra i vari livelli del progetto, molti problemi sono stati risolti grazie all'introduzione delle seguenti classi "ausiliarie", che permettono di raggruppare molti dati in pacchetti facili da trasferire e poi interpretare.
@@ -29,3 +41,4 @@ Il progetto ha delle fondazioni molto solide su cui poter espandere qualunque as
 - Un nuovo tipo di nemico può essere facilmente aggiunto cambiando alcuni parametri della logica di pathtracking, o aggiungendo voci uniche a `LevelDifficulty`(che attualmente sta venendo usato come termine ombrello per definire la difficoltà sia di mostri che dello stage): Attacchi a distanza possono essere aggiunti cambiando il threshold della distanza a cui un nemico possono attaccare, o nuove animazione possono essere aggiunte creando nuovi `Auxiliary'.
 - Qualunque azione può essere comunicata verticalmente al `Livello` e per ogni nuova necessità un nuovo costruttore di `Action` può essere definito, e lo stesso è valido per progettare nuove azioni più complesse. 
 - Nuovi tipi di ostacoli possono essere creati come estensione di `Personaggio`- l'oggetto che occupa la cella di memoria nel dungeon- o anche ricompense, casse, o obiettivi alternativi per il livello, come delle scale da raggiungere o una bandiera da trasportare dal punto A a B.
+- `Avatar` stesso, la classe dell'oggetto che controlliamo, può essere ulteriormente estesa per produrre nuovi tipi di gameplay: cambiando l'icona e valori come STR, DEX, HP, maxHP e offrendo abilità uniche si possono creare nuove classi per il giocare da provare, come un brawler, un arciere, un tank o uno skirmisher.
