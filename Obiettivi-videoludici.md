@@ -1,5 +1,5 @@
 ## Lo stile
-Il gioco dovrebbe rievocare lo stile dei vecchi titoli delle saghe di Zelda o Dragon Quest, anche se è decisamente molto più saturato graficamente, e uesta influenza si riversa poi anche nella scelta della musica e del soundfont.
+Il gioco dovrebbe rievocare lo stile dei vecchi titoli delle saghe di Zelda o Dragon Quest, anche se è decisamente molto più saturato graficamente, e uesta influenza si riversa poi anche nella scelta della musica e del soundfont. Infine, ho emulato lo stile semplice di tanti giochi sviluppati con software come RPGMaker.
 
 ### ..Grafico
 Anche se tutte le texture sono state successivamente scalate a una risoluzione di 32x32 o 64x64, lo stile è quello di un gioco vecchio stile / retrò a 8bit in quanto è l'unico che al tempo della concezione del progetto mi permise di concentrarmi sullo sviluppo del codice senza preoccuparmi dell'aspetto grafico: la fidelità è trascurabile a quella risoluzione e questo vuol dire che anche le mie scarse capacità grafiche andranno bene! E' il bilanciamento perfetto tra outsourcing e la produzione "in casa". Infine, si è sviluppato in uno stile proprio ed ha poi definito anche alcune scelte grafiche prese successivamente
@@ -11,5 +11,3 @@ L'arena è sempre diversa, più piccola o più grande, i nemici non saranno mai 
 
 ## La 'R' in RPG
 L'approccio alla narrazione in questo gioco è ispirato ai giochi Soulslike, in cui la storia è soltanto accennata, va composta e interpretata pezzo per pezzo dal giocatre.
-
-Il titolo si rivolge a "voiAlla fine di ogni piano ci sono delle scale appena fuori quadro, chi è Guglielmo 
